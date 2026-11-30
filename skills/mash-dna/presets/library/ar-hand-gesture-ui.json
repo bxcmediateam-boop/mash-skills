@@ -1,0 +1,6 @@
+{"slug":"ar-hand-gesture-ui","name":"AR Hand Gesture UI (Vision-Pro style)","medium":"live-action hands + floating UI","format":"9:16 4K",
+ "genes":["world-lock","hand-occlusion","gesture-trigger","3d-carousel","hud-clock","loader-ring","finder-window","select-grow"],
+ "grade":"two-layer: bg sat .42 dark curves, hands sat .62 lifted",
+ "motion":{"fps_bake":60,"blur":"tmix 2","ease":"expo out entries, spring glide carousel"},
+ "audio":{"music_db":-18,"sfx":false},
+ "recipe":"recipes/ar-gesture-ui/RECIPE.md"}

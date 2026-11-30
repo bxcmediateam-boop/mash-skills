@@ -1,0 +1,38 @@
+{
+ "about": "MASH DNA trending effect genes (late 2026 reels/shorts). Each gene = a reusable technique, never someone's asset. 'detect' = how to spot it in a reference (dna.json field or what you see on the sheets). 'build' = Mash Pro / HyperFrames call. Colours and fonts always come from the brand kit or the footage palette.",
+ "genes": [
+  {"id": "blur-rise-words", "name": "Blur-rise kinetic words", "detect": "words appear one by one, start blurred and slide up 20-40px", "build": "MP.text('#front', t, words, { anim: 'cascade', blur: 14, rise: 32, each: 'word' })", "sound": "soft tick per key word"},
+  {"id": "glow-key-word", "name": "Serif lead + big glowing key word", "detect": "small serif line, then one huge bold word with bloom", "build": "MP.title('#front', t, { lead: '<lead>', word: '<KEY>', glow: true })", "sound": "hit on the key word"},
+  {"id": "smooth-punch-zoom", "name": "Smooth impact zoom", "detect": "camera_moves has zoom-in, speed fast, lasting under 0.4 s on a key line", "build": "MP.impact('#kw', '#cam', t, { zoom: 1.12, ease: 'expo.out' }) (max 1.15x, never a hard punch)", "sound": "whoosh lead-in, hit on frame"},
+  {"id": "beat-cut", "name": "Cuts on the beat", "detect": "audio.cuts_on_hits high (over 60%)", "build": "place every cut on audio.hits of our music (beat-sync-editing)", "sound": "music bed with clear kick"},
+  {"id": "white-flash", "name": "White / film-burn flash", "detect": "dna.flashes not empty", "build": "MP.flash('#fx', t, { color: '#fff', dur: 0.12 }) or light leak preset", "sound": "camera shutter or impact"},
+  {"id": "rgb-glitch", "name": "RGB split glitch", "detect": "colour fringing + 2-4 frame jitter at transitions", "build": "MP.shake('#cam', t, 'glitch')", "sound": "digital glitch SFX"},
+  {"id": "text-behind-subject", "name": "Text behind the subject", "detect": "big title partly hidden by the person's head/shoulders", "build": "motion-fx text-behind (rembg/segment matte) title layer under subject cutout", "sound": "deep boom"},
+  {"id": "3d-card-fly", "name": "3D screenshot / card fly-in", "detect": "UI or photo cards tilt in 3D and fly toward camera", "build": "MP.screen('#ui', t, { move: 'rise3d' }) or 'carousel' / 'fanStack'", "sound": "swipe"},
+  {"id": "speed-ramp", "name": "Speed ramp", "detect": "motion slows to near freeze then snaps fast", "build": "ffmpeg setpts ramp or beat-sync-editing speed ramp section", "sound": "riser into whoosh"},
+  {"id": "stop-motion-drop", "name": "Frame-drop stop motion", "detect": "motion at 8-12 fps while the rest is smooth", "build": "render the graphic layer at 12 fps (step ease)", "sound": "paper / click ticks"},
+  {"id": "split-screen", "name": "Split screen / two-cam", "detect": "frame divided top/bottom or left/right with two sources", "build": "two-cam white-card layout or vertical-edit split layout", "sound": "none extra"},
+  {"id": "map-fly", "name": "Map fly-to with route", "detect": "satellite/vector map zooms to a pin", "build": "MP.mapFly / routeDraw (mash-pro maps)", "sound": "whoosh + pin pop"},
+  {"id": "rolling-number", "name": "Rolling number / counter", "detect": "numbers count up big on screen", "build": "MP.counter('#front', t, { to: N, dur: 1.2 })", "sound": "ticking roll, ding on land"},
+  {"id": "highlight-swipe", "name": "Marker highlight swipe", "detect": "colour bar wipes behind a word", "build": "MP.text(..., { anim: 'mask', highlight: '<accent>' })", "sound": "marker swipe"},
+  {"id": "bg-switch", "name": "Background switch per line", "detect": "solid/gradient bg changes every 1-2 lines behind cutout speaker", "build": "MP.bg switch from footage palette (dna.palette)", "sound": "soft whoosh"},
+  {"id": "shared-element", "name": "Connected shared-element transition", "detect": "an object from shot A becomes the next scene (no hard cut)", "build": "seam-craft / motion-doctrine carrier element", "sound": "continuous whoosh"},
+  {"id": "grain-vignette", "name": "Film grain + vignette finish", "detect": "visible noise, darker corners, look.contrast moderate", "build": "motion-fx grain overlay + vignette 0.25", "sound": "none"},
+  {"id": "ai-broll-insert", "name": "AI b-roll inserts", "detect": "short cinematic inserts unrelated to the speaker set", "build": "Higgsfield (Unlimited only) image/video matching the line", "sound": "per scene"}
+ ],
+ "recipe_template": {
+  "id": "dna-<slug>",
+  "name": "<Name> DNA",
+  "source_note": "style learned from <reference file>; no assets copied",
+  "format": "9:16",
+  "base_skill": "vertical-edit | horizontal-edit | saas-motion | mash-pro-editor",
+  "pace": "avg shot <x> s, <y> cuts per 10 s",
+  "camera": "<mix of moves from dna.camera_moves>",
+  "captions": "<style>",
+  "palette_rule": "brand kit if client; else new palette built from OUR footage with the same mood (brightness/saturation/contrast as dna.look)",
+  "genes": ["<gene ids from trending.json>"],
+  "recipe": [{"when": "<moment>", "call": "<MP call>"}],
+  "sound": "<sfx map>",
+  "climax": "<the 1-2 moments that make the reference hit, and our version>"
+ }
+}
